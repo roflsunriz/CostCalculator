@@ -143,10 +143,7 @@ function App() {
 
   const coolingBreakdown: ElectricityCostBreakdown = useMemo(
     () =>
-      calculateElectricityCostBreakdown(
-        electricityCompany,
-        monthlyCoolingKwh,
-      ),
+      calculateElectricityCostBreakdown(electricityCompany, monthlyCoolingKwh),
     [electricityCompany, monthlyCoolingKwh],
   );
 
@@ -470,9 +467,8 @@ function App() {
           {formatYen(coolingCost)}
         </p>
         <p className="text-xs text-gray-700">
-          月間使用量 {formatNumber(Math.round(monthlyCoolingKwh))} kWh（{formatHours(
-            coolingHoursPerDay,
-          )} 時間/日 × 30 日）
+          月間使用量 {formatNumber(Math.round(monthlyCoolingKwh))} kWh（
+          {formatHours(coolingHoursPerDay)} 時間/日 × 30 日）
         </p>
         <div className="mt-3 border border-black bg-white">
           <table className="w-full text-left text-xs text-gray-800">
@@ -543,9 +539,8 @@ function App() {
         </div>
         {leadingHeating ? (
           <p className="mt-2 text-xs text-gray-700">
-            最安オプション: {leadingHeating.heater.name}（{formatYen(
-              leadingHeating.cost,
-            )} / 月）
+            最安オプション: {leadingHeating.heater.name}（
+            {formatYen(leadingHeating.cost)} / 月）
           </p>
         ) : null}
       </div>
@@ -616,17 +611,29 @@ function App() {
 
       <div className="absolute left-6 top-6 z-10 flex flex-col gap-8 text-white my-computer-container">
         <div className="flex flex-col items-center gap-2">
-          <img src={MyComputer} alt="マイ コンピュータ" className="h-12 w-12 my-computer" />
+          <img
+            src={MyComputer}
+            alt="マイ コンピュータ"
+            className="h-12 w-12 my-computer"
+          />
           <span className="text-xs">マイ コンピュータ</span>
         </div>
         <div className="flex flex-col items-center gap-2">
           <div className="h-12 w-12" />
-          <img src={FileExplorer} alt="エクスプローラ" className="h-12 w-12 file-explorer" />
+          <img
+            src={FileExplorer}
+            alt="エクスプローラ"
+            className="h-12 w-12 file-explorer"
+          />
           <span className="text-xs">エクスプローラ</span>
         </div>
         <div className="flex flex-col items-center gap-2">
           <div className="h-12 w-12" />
-          <img src={CostCalculator} alt="コスト電卓" className="h-12 w-12 cost-calculator" />
+          <img
+            src={CostCalculator}
+            alt="コスト電卓"
+            className="h-12 w-12 cost-calculator"
+          />
           <span className="text-xs">コスト電卓</span>
         </div>
       </div>
@@ -640,10 +647,16 @@ function App() {
         <div className="flex items-center justify-between bg-[#000080] px-3 py-2 text-white">
           <div className="flex items-center gap-2">
             <div className="h-4 w-4 border border-white bg-[#c0c0c0]" />
-            <span className="text-sm font-semibold title-text">コスト電卓 セットアップ</span>
+            <span className="text-sm font-semibold title-text">
+              コスト電卓 セットアップ
+            </span>
           </div>
           <div className="flex items-center gap-1">
-            <img src={TitleBar} alt="Minimize/Maximize/Close" className="h-5 w-8 cursor-pointer title-bar" />
+            <img
+              src={TitleBar}
+              alt="Minimize/Maximize/Close"
+              className="h-5 w-8 cursor-pointer title-bar"
+            />
           </div>
         </div>
 
@@ -705,7 +718,11 @@ function App() {
         {/* Left section: Start & Window buttons */}
         <div className="flex items-center">
           <button className="p-0 m-0 border-none bg-transparent w-12 h-12 flex items-center justify-center">
-            <img src={Start} alt="Start" className="w-full h-full object-contain start-button" />
+            <img
+              src={Start}
+              alt="Start"
+              className="w-full h-full object-contain start-button"
+            />
           </button>
           <div className="border border-black bg-[#efefef] px-3 py-1 text-xs shadow-[inset_-1px_-1px_0_0_rgba(0,0,0,0.5)]">
             コスト電卓 セットアップ
@@ -724,6 +741,3 @@ function App() {
   );
 }
 export default App;
-
-
-

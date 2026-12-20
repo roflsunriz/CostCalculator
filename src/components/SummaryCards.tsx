@@ -75,9 +75,11 @@ export function SummaryCards({
         >
           {/* Premium Background Gradient */}
           <div className="absolute inset-0 opacity-40">
-            <div className={`h-full w-full bg-gradient-to-br ${card.bgGradient}`} />
+            <div
+              className={`h-full w-full bg-gradient-to-br ${card.bgGradient}`}
+            />
           </div>
-          
+
           {/* Content */}
           <div className="relative space-y-4">
             {/* Header */}
@@ -90,35 +92,39 @@ export function SummaryCards({
                   <div className={`h-full bg-gradient-to-r ${card.gradient}`} />
                 </div>
               </div>
-              
+
               {/* Icon with Premium Effect */}
               <div className="relative">
-                <div className={`absolute inset-0 bg-gradient-to-br ${card.iconBg} blur-xl opacity-50 group-hover:opacity-75 transition-opacity`} />
-                <div className={`relative rounded-2xl bg-gradient-to-br ${card.iconBg} p-3`}>
-                  <Icon 
-                    path={card.icon} 
-                    size={1.1} 
+                <div
+                  className={`absolute inset-0 bg-gradient-to-br ${card.iconBg} blur-xl opacity-50 group-hover:opacity-75 transition-opacity`}
+                />
+                <div
+                  className={`relative rounded-2xl bg-gradient-to-br ${card.iconBg} p-3`}
+                >
+                  <Icon
+                    path={card.icon}
+                    size={1.1}
                     className="text-white drop-shadow-lg"
                   />
                 </div>
               </div>
             </div>
-            
+
             {/* Value with Animation */}
             <div className="space-y-2">
               <p className="text-4xl font-black text-white tracking-tight group-hover:scale-105 transition-transform origin-left">
                 {card.value}
               </p>
-              <p className="text-sm font-medium text-gray-300">
-                {card.detail}
-              </p>
+              <p className="text-sm font-medium text-gray-300">{card.detail}</p>
             </div>
-            
+
             {/* Meta Info */}
             <div className="flex items-center justify-between border-t border-white/5 pt-3">
               <p className="text-xs text-gray-500">{card.meta}</p>
               <div className="flex h-1.5 w-12 overflow-hidden rounded-full bg-white/5">
-                <div className={`shimmer h-full w-full bg-gradient-to-r ${card.gradient} opacity-50`} />
+                <div
+                  className={`shimmer h-full w-full bg-gradient-to-r ${card.gradient} opacity-50`}
+                />
               </div>
             </div>
           </div>

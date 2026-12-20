@@ -1,10 +1,5 @@
 import Icon_component from "@mdi/react";
-import {
-  mdiClockOutline,
-  mdiOilTemperature,
-  mdiFlare,
-  mdiFire,
-} from "@mdi/js";
+import { mdiClockOutline, mdiOilTemperature, mdiFlare, mdiFire } from "@mdi/js";
 import { formatNumber, formatYen } from "@/utils/format";
 import { heaters } from "@/data";
 import type { Heater } from "@/data";
@@ -54,16 +49,16 @@ export function HeatingTab({
             <div className="relative">
               <div className="absolute inset-0 bg-gradient-to-br from-gray-400/30 to-gray-600/30 blur-xl" />
               <div className="relative rounded-2xl bg-gradient-to-br from-gray-400/20 to-gray-600/20 p-3">
-                <Icon_component path={mdiClockOutline} size={1.1} className="text-gray-300 drop-shadow-lg" />
+                <Icon_component
+                  path={mdiClockOutline}
+                  size={1.1}
+                  className="text-gray-300 drop-shadow-lg"
+                />
               </div>
             </div>
             <div>
-              <h3 className="text-lg font-bold text-white">
-                運用条件
-              </h3>
-              <p className="text-xs text-gray-400 mt-1">
-                使用時間を設定
-              </p>
+              <h3 className="text-lg font-bold text-white">運用条件</h3>
+              <p className="text-xs text-gray-400 mt-1">使用時間を設定</p>
             </div>
           </div>
 
@@ -132,9 +127,7 @@ export function HeatingTab({
 
       {/* Premium Selection and Results Panel */}
       <div className="glass-card rounded-3xl p-8 lg:col-span-2">
-        <h2 className="text-2xl font-bold text-white mb-8">
-          暖房機器の比較
-        </h2>
+        <h2 className="text-2xl font-bold text-white mb-8">暖房機器の比較</h2>
 
         {/* Device Selection Grid */}
         <div className="mb-8">
@@ -144,7 +137,7 @@ export function HeatingTab({
             </p>
             <div className="h-px flex-1 ml-4 bg-gradient-to-r from-transparent via-white/10 to-transparent" />
           </div>
-          
+
           <div className="grid gap-3 md:grid-cols-2">
             {heaters.map((heater: Heater) => {
               const isChecked = selectedHeaterIds.includes(heater.id);
@@ -172,16 +165,24 @@ export function HeatingTab({
                     />
                     <div className="flex-1">
                       <div className="flex items-center gap-3">
-                        <div className={`
+                        <div
+                          className={`
                           relative rounded-xl p-2.5
-                          ${isChecked 
-                            ? "bg-gradient-to-br from-emerald-500/20 to-green-600/20" 
-                            : "bg-white/10"}
-                        `}>
-                          <Icon_component 
-                            path={iconPath} 
-                            size={0.9} 
-                            className={isChecked ? "text-emerald-300 drop-shadow" : "text-gray-400"}
+                          ${
+                            isChecked
+                              ? "bg-gradient-to-br from-emerald-500/20 to-green-600/20"
+                              : "bg-white/10"
+                          }
+                        `}
+                        >
+                          <Icon_component
+                            path={iconPath}
+                            size={0.9}
+                            className={
+                              isChecked
+                                ? "text-emerald-300 drop-shadow"
+                                : "text-gray-400"
+                            }
                           />
                         </div>
                         <div>
@@ -190,11 +191,20 @@ export function HeatingTab({
                           </p>
                           <div className="mt-1 text-xs text-gray-400">
                             {"power" in heater ? (
-                              <span>電気 / {formatNumber(heater.power)}kW / 効率{" "}{formatNumber(heater.efficiency * 100)}%</span>
+                              <span>
+                                電気 / {formatNumber(heater.power)}kW / 効率{" "}
+                                {formatNumber(heater.efficiency * 100)}%
+                              </span>
                             ) : heater.type === "kerosene" ? (
-                              <span>灯油 / {formatNumber(heater.consumption)}L/時 / 効率{" "}{formatNumber(heater.efficiency * 100)}%</span>
+                              <span>
+                                灯油 / {formatNumber(heater.consumption)}L/時 /
+                                効率 {formatNumber(heater.efficiency * 100)}%
+                              </span>
                             ) : (
-                              <span>ガス / {formatNumber(heater.consumption)}m³/時 / 効率{" "}{formatNumber(heater.efficiency * 100)}%</span>
+                              <span>
+                                ガス / {formatNumber(heater.consumption)}m³/時 /
+                                効率 {formatNumber(heater.efficiency * 100)}%
+                              </span>
                             )}
                           </div>
                         </div>
@@ -245,11 +255,11 @@ export function HeatingTab({
                     >
                       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                         <div className="flex items-center gap-3">
-                          {isLowest && (
-                            <div className="text-xl">🏆</div>
-                          )}
+                          {isLowest && <div className="text-xl">🏆</div>}
                           <div>
-                            <p className={`text-sm font-bold ${isLowest ? "text-emerald-300" : "text-white"}`}>
+                            <p
+                              className={`text-sm font-bold ${isLowest ? "text-emerald-300" : "text-white"}`}
+                            >
                               {heater.name}
                             </p>
                             <p className="text-xs text-gray-400 mt-1">
@@ -257,7 +267,9 @@ export function HeatingTab({
                             </p>
                           </div>
                         </div>
-                        <p className={`text-2xl font-black ${isLowest ? "text-emerald-300" : "text-white"}`}>
+                        <p
+                          className={`text-2xl font-black ${isLowest ? "text-emerald-300" : "text-white"}`}
+                        >
                           {formatYen(cost)}
                         </p>
                       </div>

@@ -10,5 +10,3 @@ export type ElectricityCostBreakdown = {
   total: number;
   stages: ElectricityCostBreakdownStage[];
 };
-
-

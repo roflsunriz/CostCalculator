@@ -2,7 +2,7 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
   workflow_dispatch:
 
 # GitHub Pages へのデプロイを許可する
@@ -26,7 +26,7 @@ jobs:
       - name: Set up Bun
         uses: oven-sh/setup-bun@v2
         with:
-          bun-version: 1.3.8
+          bun-version: 1.5.0
       - name: Install dependencies
         run: bun install
       - name: Build
@@ -37,7 +37,7 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           # distフォルダをアップロード
-          path: './dist'
+          path: "./dist"
 
   # デプロイジョブ
   deploy:

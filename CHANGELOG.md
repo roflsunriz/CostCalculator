@@ -12,6 +12,7 @@
 
 ### Changed
 
+- TypeScriptを7.1系、Bunを1.5.0へ更新し、ESLint／PrettierをBunネイティブlint／formatへ移行した。Viteと間接依存のsemverを脆弱性修正版へ更新した。
 - GitHub Actions の月間利用時間を抑えるため、Dependabot version update と自動マージを毎週・即時処理から毎月28日（Asia/Tokyo）の月末一括処理へ変更した。
 
 - 作業規範と実装上の知見を分けて参照できるよう、固有の構成・環境・調査知見を `findings.md` に集約し、元文書の参照と着手前の全文読了指示を整えた。利用者向け手順と既存の検証証跡は保持した。

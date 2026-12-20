@@ -2,8 +2,6 @@
 
 ## Dependabot PR の更新
 
-
-
 Dependabot version update は毎月28日00:00、検証済み PR の自動マージは同日18:00（いずれも `Asia/Tokyo`）にまとめます。28日より前に自動マージせず、現在の head SHA と全 PR チェックを月末処理で再確認します。
 前提は `.github/dependabot.yml` と PR 用 CI（CI）です。更新 PR の head SHA と `gh pr checks <PR番号>` の結果を確認してください。更新は全チェック成功後に自動取り込みされます。初回 CI 失敗は failed jobs のみを 1 回再実行し、再失敗時は指定した lockfile を再生成し、CI を再実行します。互換性の問題はコードを修正して CI を通します。
 
@@ -12,8 +10,8 @@ Dependabot version update は毎月28日00:00、検証済み PR の自動マー�
 ## メジャー更新の手動対応
 
 - `@vitejs/plugin-react` 6更新時は `vite.config.ts` の `babel` オプションを廃止し、`react()`＋`@rolldown/plugin-babel` の `reactCompilerPreset()` 構成へ移行する（Vite 8と同時期に扱う）。
-- TypeScript 6更新時は `tsconfig` の `baseUrl` を削除し `paths` を `./` 始まりに直す。TypeScript 7は `typescript-eslint` 対応（7.1以降待ち）を確認してから再評価する。
-- ESLint 10 更新時は `typescript-eslint`、React Hooks、React Refresh の peer 範囲と実際の lint を確認する。2026-10-11 時点ではこれらと ESLint 10.12.0 の組み合わせで lint が成功した。
+- TypeScript 7.1では`tsc`を直接使う。`tsconfig`の`baseUrl`を削除し`paths`を`./`始まりに直す既存の互換条件を維持し、型検査と本番buildで確認する。
+- lintとformatはBun 1.5のネイティブ`bun lint`と`bun fmt`を使う。React Fast Refreshのexport制約はBun組み込みの`react/only-export-components`規則で維持する。
 - 同一ファイルを触るDependabot PRは1件ずつマージし、残りは `@dependabot rebase` で再評価させる。Dependabotブランチへ手動pushした場合は `verify` の成功を品質ゲートにする。
 
 ## 依存脆弱性の更新
