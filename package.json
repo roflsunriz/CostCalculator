@@ -28,7 +28,7 @@
     "@vitejs/plugin-react": "^6.1.2",
     "autoprefixer": "^10.7.0",
     "babel-plugin-react-compiler": "^19.1.0-rc.3",
-    "postcss": "^8.5.31",
+    "postcss": "^8.5.35",
     "tailwindcss": "^4.3.3",
     "typescript": "^7.1.0",
     "vite": "^8.4.4"
